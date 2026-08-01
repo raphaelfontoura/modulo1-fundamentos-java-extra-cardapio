@@ -136,12 +136,9 @@ public class ServidorItensCardapioComSocket {
 
                     StringBuilder htmlTodosItens = new StringBuilder();
                     for (ItemCardapio item : listaItensCardapio) {
-                        String htmlPrecoItem;
-                        if (item.precoPromocional() == null) {
-                            htmlPrecoItem = "<strong>" + formatadorMoeda.format(item.preco()) + "</strong>";
-                        } else {
-                            htmlPrecoItem = "<mark>Em promoção</mark> <strong>" + formatadorMoeda.format(item.precoPromocional()) + "</strong> <s>" + formatadorMoeda.format(item.preco()) + "</s>";
-                        }
+                        String htmlPrecoItem = (item.precoPromocional() == null) ?
+                            "<strong> %s </strong>".formatted(formatadorMoeda.format(item.preco())) :
+                            "<mark>Em promoção</mark> <strong> %s </strong> <s> %s </s>".formatted(formatadorMoeda.format(item.precoPromocional()), formatadorMoeda.format(item.preco()));
 
                         String categoria = mensagens.getString("categoria.cardapio." + item.categoria().name().toLowerCase());
 

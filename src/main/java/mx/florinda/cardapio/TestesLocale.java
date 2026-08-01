@@ -11,7 +11,7 @@ import java.util.ResourceBundle;
 public class TestesLocale {
 
     public static void main(String[] args) {
-        Locale.availableLocales().forEach(System.out::println);
+//        Locale.availableLocales().forEach(System.out::println);
 
         System.out.println("Default locale: " + Locale.getDefault());
 

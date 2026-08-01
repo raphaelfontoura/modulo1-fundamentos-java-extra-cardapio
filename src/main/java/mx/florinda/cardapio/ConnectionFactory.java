@@ -20,15 +20,11 @@ public class ConnectionFactory {
         this.password = password;
     }
 
-    public Connection getConnection() {
-        try {
-            return DriverManager.getConnection(
-                    url,
-                    username,
-                    password
-            );
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+    public Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(
+                url,
+                username,
+                password
+        );
     }
 }

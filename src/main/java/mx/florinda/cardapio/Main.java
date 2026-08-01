@@ -7,7 +7,9 @@ import java.util.NoSuchElementException;
 
 public class Main {
     public static void main(String[] args) {
-        Database database = new SQLDatabase();
+        ConnectionFactory conn = new ConnectionFactory("jdbc:mysql://localhost:3306/cardapio", "root", "senha123");
+        ItemCardapioDAO dao = new JdbcItemCardapioDAO(conn);
+        Database database = new SQLDatabase(dao);
 
         List<ItemCardapio> listaItensCardapio = database.listaItensCardapio();
         listaItensCardapio.forEach(System.out::println);
